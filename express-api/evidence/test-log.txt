@@ -1,0 +1,41 @@
+Run: 2026-12-17T05:16:08.040Z | Node v22.23.5 | synthetic data
+
+T01 Normal input
+GET /listings as test-viewer
+-> 200 count=24
+
+T02 Missing or empty input
+POST /listings as test-provider body={}
+-> 400 {"error":"validation failed","details":["body must be a non-empty JSON object"]}
+
+T03 Constraint violation (negative price)
+POST /listings as test-provider body={"provider":"Provider A","category":"Home","price":-5,"status":"open"}
+-> 400 {"error":"validation failed","details":["price must be a number greater than 0"]}
+
+T04 Valid create
+POST /listings as test-provider body={"provider":"Provider A","category":"Home","price":100,"status":"open"}
+-> 201 {"listing_id":"LISTING-0025","provider":"Provider A","category":"Home","price":100,"status":"open"}
+
+T05 No API key
+GET /listings as no key
+-> 401 {"error":"missing or invalid API key"}
+
+T06 Viewer tries to create
+POST /listings as test-viewer body={"provider":"Provider A","category":"Home","price":100,"status":"open"}
+-> 403 {"error":"role not allowed"}
+
+T07 Provider edits another provider listing
+PATCH /listings/LISTING-0001 as test-provider body={"price":1}
+-> 403 {"error":"not your listing"}
+
+T08 Unknown listing
+GET /listings/LISTING-9999 as test-viewer
+-> 404 {"error":"listing not found"}
+
+T09 Malformed JSON
+POST /listings as test-provider body="{bad"
+-> 400 {"error":"invalid request body"}
+
+T10 Admin deletes
+DELETE /listings/LISTING-0024 as test-admin
+-> 204 (empty)

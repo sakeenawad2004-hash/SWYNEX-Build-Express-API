@@ -1,0 +1,1 @@
+{"name":"marketplace-express-api","version":"1.0.0","private":true,"scripts":{"start":"node src/server.js","test":"node validate.js"},"dependencies":{"express":"^4.22.3"}}

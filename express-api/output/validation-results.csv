@@ -1,0 +1,11 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,"Normal input",HTTP 200,HTTP 200,PASS,evidence/test-log.txt T01
+T02,"Missing or empty input",HTTP 400,HTTP 400,PASS,evidence/test-log.txt T02
+T03,"Constraint violation (negative price)",HTTP 400,HTTP 400,PASS,evidence/test-log.txt T03
+T04,"Valid create",HTTP 201,HTTP 201,PASS,evidence/test-log.txt T04
+T05,"No API key",HTTP 401,HTTP 401,PASS,evidence/test-log.txt T05
+T06,"Viewer tries to create",HTTP 403,HTTP 403,PASS,evidence/test-log.txt T06
+T07,"Provider edits another provider listing",HTTP 403,HTTP 403,PASS,evidence/test-log.txt T07
+T08,"Unknown listing",HTTP 404,HTTP 404,PASS,evidence/test-log.txt T08
+T09,"Malformed JSON",HTTP 400,HTTP 400,PASS,evidence/test-log.txt T09
+T10,"Admin deletes",HTTP 204,HTTP 204,PASS,evidence/test-log.txt T10
